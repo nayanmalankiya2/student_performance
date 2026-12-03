@@ -958,18 +958,35 @@ textarea.form-control {
         box-shadow: inset -1px 0 #449aff66, 15px 10px 32px #090f2066;
     }
 
-    :root body .brand h4 {
+    :root body .sidebar .brand h4 {
+        position: relative;
         display: flex;
         align-items: center;
         margin: 0;
+        color: #83e6ff;
         font-size: clamp(28px, 2.3vw, 38px);
         letter-spacing: -0.02em;
+        text-shadow: 0 0 12px #27abffc0;
+    }
+
+    :root body .sidebar .brand h4::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: -4px;
+        width: 1.45em;
+        height: 3px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #327fff, #7bfbff);
+        box-shadow: 0 0 10px #37dfffcc;
+        pointer-events: none;
     }
 
     :root body .brand h4 i {
         color: var(--blue);
         font-size: 1.14em;
         margin-right: 14px;
+        text-shadow: none;
         filter: drop-shadow(0 0 9px #2479ff45);
     }
 
@@ -1162,12 +1179,16 @@ textarea.form-control {
     }
 
     :root body .stat-card::before {
-        background: radial-gradient(ellipse at 90% 10%, rgba(var(--accent), .44), transparent 68%);
+        --curve-background: radial-gradient(ellipse at 90% 10%, rgba(var(--accent), .44), transparent 68%);
+        --curve-highlight: rgba(var(--accent), .34);
+        background: var(--curve-background);
         clip-path: path("M 0 51 C 21 27 30 33 44 33 C 67 35 75 0 108 5 L 108 52 H 0 Z");
     }
 
     :root body .stat-card::after {
-        background: linear-gradient(110deg, transparent 5%, rgb(var(--accent)) 64%);
+        --curve-background: linear-gradient(110deg, transparent 5%, rgb(var(--accent)) 64%);
+        --curve-highlight: #eefaff;
+        background: var(--curve-background);
         clip-path: path("M 0 51 C 21 27 30 33 44 33 C 67 35 75 0 108 5 L 108 7 C 75 2 68 37 44 35 C 30 34 21 29 0 51 Z");
     }
 
@@ -1431,16 +1452,43 @@ textarea.form-control {
         box-shadow: 0 0 24px #1e71ff55;
     }
 
-    :root body .pi-display .pi-circle {
-        background: radial-gradient(circle at 25% 5%, rgba(var(--pi-accent), .28), transparent 65%), var(--surface-inset);
-        border: 1px solid rgba(var(--pi-accent), .54);
-        color: rgb(var(--pi-accent));
-        box-shadow: 0 0 26px rgba(var(--pi-accent), .13), inset 0 0 18px rgba(var(--pi-accent), .1);
+    :root body .login-card:has(.input-box) .logo {
+        position: relative;
+        --ring-accent: var(--bs-info-rgb);
     }
 
-    :root body .pi-circle.high { --pi-accent: var(--bs-success-rgb); }
-    :root body .pi-circle.medium { --pi-accent: var(--bs-warning-rgb); }
-    :root body .pi-circle.low { --pi-accent: var(--bs-danger-rgb); }
+    :root body .pi-display .pi-circle {
+        position: relative;
+        background: radial-gradient(circle at 25% 5%, rgba(var(--ring-accent), .28), transparent 65%), var(--surface-inset);
+        border: 1px solid rgba(var(--ring-accent), .54);
+        color: rgb(var(--ring-accent));
+        box-shadow: 0 0 26px rgba(var(--ring-accent), .13), inset 0 0 18px rgba(var(--ring-accent), .1);
+    }
+
+    :root body :is(.login-card:has(.input-box) .logo, .pi-display .pi-circle)::before,
+    :root body :is(.login-card:has(.input-box) .logo, .pi-display .pi-circle)::after {
+        content: "";
+        position: absolute;
+        inset: -7px;
+        border-radius: inherit;
+        pointer-events: none;
+    }
+
+    :root body :is(.login-card:has(.input-box) .logo, .pi-display .pi-circle)::before {
+        border: 1px solid rgba(var(--ring-accent), .22);
+    }
+
+    :root body :is(.login-card:has(.input-box) .logo, .pi-display .pi-circle)::after {
+        background: conic-gradient(from -30deg, transparent 0deg 200deg,
+            rgba(var(--ring-accent), .16) 225deg, rgba(var(--ring-accent), .67) 300deg,
+            rgb(var(--ring-accent)) 336deg, #f7fbff 349deg,
+            rgb(var(--ring-accent)) 356deg, transparent 360deg);
+        mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 2px));
+    }
+
+    :root body .pi-circle.high { --ring-accent: var(--bs-success-rgb); }
+    :root body .pi-circle.medium { --ring-accent: var(--bs-warning-rgb); }
+    :root body .pi-circle.low { --ring-accent: var(--bs-danger-rgb); }
 
     /* Feedback and Bootstrap utilities */
     :root body .alert-success { background: #12332f; color: #9ae9cb; border-left-color: #43c294; }
@@ -1539,6 +1587,92 @@ textarea.form-control {
         :root body .content-area:has(> .welcome-text)::before,
         :root body .content-area:has(> .welcome-text)::after {
             content: none;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        :root body .sidebar .brand h4 {
+            animation: spi-logo-highlight 2.8s ease-in-out infinite alternate;
+        }
+
+        :root body .sidebar .brand h4::after {
+            animation: spi-underline 2.8s ease-in-out infinite alternate;
+        }
+
+        :root body .sidebar .brand h4 i {
+            animation: spi-cap-lift 2.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes spi-logo-highlight {
+            from { color: #b8efff; text-shadow: 0 0 9px #27abff91; }
+            to { color: #43f1ff; text-shadow: 0 0 8px #56f5ffb0, 0 0 20px #218bffcc; }
+        }
+
+        @keyframes spi-underline {
+            from { opacity: .65; transform: scaleX(.5); }
+            to { opacity: 1; transform: scaleX(1); }
+        }
+
+        @keyframes spi-cap-lift {
+            from { transform: translateY(0) rotate(0); }
+            to { transform: translateY(-6px) rotate(-8deg); }
+        }
+
+        :root body .login-card:has(.input-box) {
+            animation: login-card-enter 450ms ease-out;
+        }
+
+        @keyframes login-card-enter {
+            from { opacity: .35; transform: translateY(12px); }
+        }
+
+        :root body :is(.login-card:has(.input-box) .logo, .pi-display .pi-circle)::after {
+            animation: neon-orbit 4.2s linear infinite;
+        }
+
+        @keyframes neon-orbit {
+            to { transform: rotate(1turn); }
+        }
+
+        :root body .stat-card::before,
+        :root body .stat-card::after {
+            background: linear-gradient(90deg, transparent, var(--curve-highlight), transparent) left top / 40px 100% no-repeat,
+                var(--curve-background);
+            animation: stat-card-highlight 2.8s linear infinite;
+        }
+
+        @keyframes stat-card-highlight {
+            from { background-position: -40px top, center; }
+            to { background-position: calc(100% + 40px) top, center; }
+        }
+
+        :root body :is(
+            .btn-primary-custom,
+            .login-card button[type="submit"],
+            .welcome-text ~ .row .d-grid .btn-custom
+        ) {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        :root body :is(
+            .btn-primary-custom,
+            .login-card button[type="submit"],
+            .welcome-text ~ .row .d-grid .btn-custom
+        ):not(:disabled, .disabled, [aria-disabled="true"])::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background: linear-gradient(112deg, transparent 31%, #c1e6ff50 50%, transparent 69%);
+            pointer-events: none;
+            animation: button-shine 2.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes button-shine {
+            from { transform: translateX(-85%); }
+            to { transform: translateX(85%); }
         }
     }
 
