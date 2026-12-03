@@ -47,31 +47,7 @@ unset($_SESSION['message'], $_SESSION['msg_type']);
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="../assets/css/style.css">
-    <style>
-    .table-header {
-        background: #f8f9fa;
-        padding: 15px 20px;
-        border-radius: 8px;
-        margin-bottom: 20px;
-        border: 1px solid #e9ecef;
-    }
-    .search-box {
-        position: relative;
-        width: 280px;
-    }
-    .search-box i {
-        position: absolute;
-        left: 12px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: #6b7280;
-        font-size: 14px;
-    }
-    .search-box input {
-        padding-left: 35px;
-    }
-    </style>
+    <?php require __DIR__ . '/../inc/theme-head.php'; ?>
 </head>
 <body>
     <?php include '../sidebar.php'; ?>

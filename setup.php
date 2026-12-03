@@ -116,7 +116,7 @@ if ($t1 && $t2 && $t3 && $t4) {
     <title>Setup - Student Performance Index</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <?php require __DIR__ . '/inc/theme-head.php'; ?>
 </head>
 <body>
     <div class="login-wrapper">
@@ -138,7 +138,7 @@ if ($t1 && $t2 && $t3 && $t4) {
                     <i class="fas fa-info-circle me-2"></i>
                     <strong>Default Login:</strong> Username: <strong>admin</strong> | Password: <strong>admin123</strong>
                 </div>
-                <a href="login.php" class="btn btn-primary-custom btn-custom" style="width:100%;justify-content:center;padding:12px;">
+                <a href="login.php" class="btn btn-primary-custom btn-custom setup-action">
                     <i class="fas fa-sign-in-alt me-2"></i> Go to Login
                 </a>
             <?php else: ?>
@@ -147,7 +147,7 @@ if ($t1 && $t2 && $t3 && $t4) {
                     <li>XAMPP MySQL is running (start via XAMPP Control Panel)</li>
                     <li>No other service is using port 3306</li>
                 </ol>
-                <a href="setup.php" class="btn btn-primary-custom btn-custom" style="width:100%;justify-content:center;padding:12px;">
+                <a href="setup.php" class="btn btn-primary-custom btn-custom setup-action">
                     <i class="fas fa-sync me-2"></i> Retry Setup
                 </a>
             <?php endif; ?>

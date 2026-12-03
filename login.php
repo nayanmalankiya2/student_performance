@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <title>Login - Student Performance Index</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <?php require __DIR__ . '/inc/theme-head.php'; ?>
 </head>
 <body>
     <div class="login-wrapper">
@@ -96,14 +96,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             p.type = "password";
         }
     }
-
-    // Apply saved theme on page load (from dashboard toggle)
-    (function initTheme() {
-        var savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'dark') {
-            document.body.classList.add('dark-mode');
-        }
-    })();
     </script>
 </body>
 </html>
